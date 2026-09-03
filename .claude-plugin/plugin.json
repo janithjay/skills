@@ -1,0 +1,10 @@
+{
+  "name": "janith-skills",
+  "description": "Janith Jayashan's personal collection of Claude Code skills for ThunderID work.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Janith Jayashan"
+  },
+  "repository": "https://github.com/janithjay/skills",
+  "license": "Apache-2.0"
+}

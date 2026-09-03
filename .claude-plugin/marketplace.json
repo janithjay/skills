@@ -1,0 +1,14 @@
+{
+  "name": "janith-skills",
+  "description": "Janith Jayashan's personal collection of Claude Code skills for ThunderID work.",
+  "owner": {
+    "name": "Janith Jayashan"
+  },
+  "plugins": [
+    {
+      "name": "janith-skills",
+      "source": "./",
+      "description": "Janith Jayashan's personal collection of Claude Code skills for ThunderID work."
+    }
+  ]
+}
