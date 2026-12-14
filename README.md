@@ -14,9 +14,11 @@ set installs as one plugin.
 | --- | --- |
 | **thunderid-create-issue** | Files an issue in `thunder-id/thunderid` using that repo's own issue form templates, reproduced exactly as the forms define them. |
 | **thunderid-create-pr** | Opens a PR against a ThunderID repo, filling the repo's pull request template verbatim and matching its plain-sentence commit style. |
+| **humanize-yt** | Rewrites AI-sounding text (video scripts, posts, emails, blogs) so it reads naturally, keeping the original meaning. |
 
-Both are manual-only (`disable-model-invocation: true`) - they create things, so you trigger them,
-not Claude.
+The two ThunderID skills are manual-only (`disable-model-invocation: true`) - they create things, so
+you trigger them, not Claude. `humanize-yt` also triggers on its own when you ask Claude to humanize
+or de-AI a piece of text.
 
 ## Install
 
@@ -33,9 +35,53 @@ git clone https://github.com/janithjay/skills.git ~/dev/janith-skills
 mkdir -p ~/.claude/skills
 ln -s ~/dev/janith-skills/skills/thunderid-create-pr    ~/.claude/skills/thunderid-create-pr
 ln -s ~/dev/janith-skills/skills/thunderid-create-issue ~/.claude/skills/thunderid-create-issue
+ln -s ~/dev/janith-skills/skills/humanize-yt           ~/.claude/skills/humanize-yt
 ```
 
 Now it is `/thunderid-create-pr`.
+
+### Just one skill (no plugin)
+
+To install only `humanize-yt` into Claude Code, copy its folder into your skills directory:
+
+```bash
+git clone https://github.com/janithjay/skills.git
+mkdir -p ~/.claude/skills
+cp -r skills/skills/humanize-yt ~/.claude/skills/
+```
+
+On Windows (PowerShell):
+
+```powershell
+git clone https://github.com/janithjay/skills.git
+New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
+Copy-Item -Recurse skills\skills\humanize-yt "$HOME\.claude\skills\"
+```
+
+For a project-only install, copy it into `.claude/skills/` inside that project instead.
+
+### Claude.ai and the Claude desktop app
+
+1. Download the `skills/humanize-yt` folder (or clone the repo) and zip it so the zip contains the
+   `humanize-yt` folder with `SKILL.md` inside:
+   ```bash
+   cd skills/skills && zip -r humanize-yt.zip humanize-yt
+   ```
+2. In Claude, open **Settings → Capabilities → Skills** (code execution must be on) and upload
+   `humanize-yt.zip`. Menu names can differ by plan and app version.
+
+## Using humanize-yt
+
+Paste your draft and ask in plain words - Claude picks the skill up from the request:
+
+```
+Humanize this YouTube script, keep it casual: <paste text>
+Make this LinkedIn post sound less like AI: <paste text>
+```
+
+Or call it directly: `/humanize-yt` (personal install) or `/janith-skills:humanize-yt` (plugin
+install), followed by the text. It returns the rewritten text; ask for "what changed" if you want
+the list of fixes too.
 
 ### Local development
 
