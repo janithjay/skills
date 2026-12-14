@@ -1,6 +1,6 @@
 {
   "name": "janith-skills",
-  "description": "Janith Jayashan's personal collection of Claude Code skills for ThunderID work.",
+  "description": "Janith Jayashan's personal collection of Claude Code skills: ThunderID workflows and a writing humanizer.",
   "owner": {
     "name": "Janith Jayashan"
   },
@@ -8,7 +8,7 @@
     {
       "name": "janith-skills",
       "source": "./",
-      "description": "Janith Jayashan's personal collection of Claude Code skills for ThunderID work."
+      "description": "Janith Jayashan's personal collection of Claude Code skills: ThunderID workflows and a writing humanizer."
     }
   ]
 }

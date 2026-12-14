@@ -1,7 +1,7 @@
 {
   "name": "janith-skills",
-  "description": "Janith Jayashan's personal collection of Claude Code skills for ThunderID work.",
-  "version": "1.0.0",
+  "description": "Janith Jayashan's personal collection of Claude Code skills: ThunderID workflows and a writing humanizer.",
+  "version": "1.1.0",
   "author": {
     "name": "Janith Jayashan"
   },
